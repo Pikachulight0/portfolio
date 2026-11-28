@@ -1,45 +1,191 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Youssef Hammad &mdash; CV</title><meta name="description" content="CV of Youssef Hammad, UI/UX designer.">
+<meta name="theme-color" content="#f5f6ff">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:'Public Sans',Inter,system-ui,-apple-system,sans-serif;background:#f5f6ff;color:#111;display:flex;align-items:center;justify-content:center;padding:28px}
-.card{background:#fff;border-radius:44px;padding:54px 46px;max-width:520px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(80,80,200,.14)}
-.ic{width:78px;height:78px;margin:0 auto 26px;border-radius:22px;background:#f5f6ff;display:flex;align-items:center;justify-content:center;font:700 15px 'Public Sans';color:#5b66f0;letter-spacing:.06em}
-h1{font:600 26px/1.25 'Public Sans';margin:0 0 10px}
-p{color:#4d4d4d;font-size:16px;line-height:1.5;margin:0 0 26px}
-.btn{display:inline-block;background:#fff;border:6px solid #eef0ff;border-radius:99px;padding:20px 38px;font:700 19px 'Public Sans';color:#111;text-decoration:none;box-shadow:0 8px 26px rgba(80,80,200,.12);transition:.3s}
-.btn:hover{background:#ff4000;color:#fff;border-color:#ffd2c4}
-.back{display:inline-block;margin-top:22px;font:500 15px 'Public Sans';color:#666;text-decoration:none}
+html,body{margin:0}
+body{font-family:'Public Sans',Inter,system-ui,-apple-system,sans-serif;background:#f5f6ff;color:#111;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(12px,3vw,32px);background:rgba(245,246,255,.92);-webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid #e4e6fb}
+.back{display:inline-flex;align-items:center;font:500 15px/1 'Public Sans';color:#4d4d4d;text-decoration:none;padding:10px 2px;white-space:nowrap}
 .back:hover{color:#ff4000}
-.note{margin:18px 0 0;font-size:13px;color:#888}
-@media(max-width:520px){.card{padding:38px 22px;border-radius:32px}.btn{padding:18px 26px;font-size:17px;width:100%}}
+.back:focus-visible,.dl:focus-visible{outline:3px solid #ff4000;outline-offset:3px;border-radius:8px}
+.title{font:600 16px/1.2 'Public Sans';margin:0;color:#111;text-align:center;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.title span{display:block;font:400 11px/1.4 'Public Sans';color:#7a7a8c;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.dl{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid #e4e6fb;border-radius:99px;padding:11px 19px;font:700 14px/1 'Public Sans';color:#111;text-decoration:none;box-shadow:0 6px 18px rgba(80,80,200,.12);transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.dl:hover{background:#ff4000;border-color:#ff4000;color:#fff}
+main{padding:clamp(12px,2.4vw,32px) clamp(10px,2.4vw,32px) 56px}
+.pages{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(12px,2vw,22px)}
+.page{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 34px rgba(80,80,200,.14);line-height:0}
+.page canvas{display:block;width:100%;height:auto}
+.status{max-width:900px;margin:0 auto;min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;color:#5b5b6b;font-size:15px;line-height:1.5;padding:30px 18px}
+.status p{margin:0;max-width:34em}
+.status a{color:#ff4000;font-weight:600}
+.spin{width:32px;height:32px;border-radius:50%;border:3px solid #dfe2fb;border-top-color:#5b66f0;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fallback{max-width:900px;margin:0 auto}
+.fallback object{display:block;width:100%;height:84vh;border:1px solid #e4e6fb;border-radius:14px;background:#fff}
+.fallback p{color:#5b5b6b;font-size:15px;line-height:1.5;text-align:center}
+@media(max-width:600px){
+ .title{display:none}
+ .top{padding:9px 12px;gap:8px}
+ .back{font-size:13.5px}
+ .dl{padding:10px 14px;font-size:13px}
+ .page{border-radius:10px}
+ .status{min-height:52vh}
+}
+@media print{.top{display:none}main{padding:0}.pages{gap:0}.page{box-shadow:none;border-radius:0;break-inside:avoid}}
 </style></head><body>
-<div class="card">
-  <div class="ic">PDF</div>
-  <h1>Youssef Hammad &mdash; CV</h1>
-  <p id="msg">Your CV download starts in a moment.</p>
-  <a class="btn" id="dl" href="#" download="Youssef-Hammad-CV.pdf">Download CV (PDF)</a>
-  <div><a class="back" href="index.html">&larr; Back to the portfolio</a></div>
-  <p class="note" id="note">UI/UX Designer &middot; Monufia, Egypt</p>
-</div>
+<header class="top">
+  <a class="back" href="index.html">&larr; Back to the portfolio</a>
+  <h1 class="title">Youssef Hammad &mdash; CV<span>UI/UX Designer &middot; Monufia, Egypt</span></h1>
+  <a class="dl" id="dl" href="#" download="Youssef-Hammad-CV.pdf" hidden>Download PDF</a>
+</header>
+<main>
+  <div class="status" id="status" role="status" aria-live="polite">
+    <div class="spin" aria-hidden="true"></div>
+    <p>Opening the CV&hellip;</p>
+  </div>
+  <div class="pages" id="pages"></div>
+</main>
 <script src="cv-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (function(){
-  var b64 = window.CV_B64 || '';
-  var msg = document.getElementById('msg');
-  var a = document.getElementById('dl');
-  if(!b64){ msg.textContent = 'The CV could not load here. Email yousefhammad074@gmail.com and I will send it.'; a.style.display='none'; return; }
-  try{
-    var bin = atob(b64), n = bin.length, arr = new Uint8Array(n);
-    for (var i = 0; i < n; i++) arr[i] = bin.charCodeAt(i);
-    var url = URL.createObjectURL(new Blob([arr], {type:'application/pdf'}));
-    a.href = url;
-    setTimeout(function(){ try{ a.click(); }catch(e){} }, 500);
-  }catch(e){
-    msg.textContent = 'The CV could not load here. Email yousefhammad074@gmail.com and I will send it.';
-    a.style.display='none';
+  var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  var statusEl = document.getElementById('status');
+  var pagesEl  = document.getElementById('pages');
+  var dl       = document.getElementById('dl');
+  var dpr      = window.devicePixelRatio || 1;
+  var pdf = null, shells = [], tasks = [], lastWidth = 0, resizeTimer = null;
+
+  function statusText(html){
+    statusEl.innerHTML = html;
   }
+
+  function fallback(url, why){
+    if(!statusEl.parentNode) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'fallback';
+    var obj = document.createElement('object');
+    obj.type = 'application/pdf';
+    obj.data = url;
+    var p = document.createElement('p');
+    p.textContent = why || 'Your browser cannot show the PDF inside this page. Use the Download PDF button above.';
+    obj.appendChild(p);
+    wrap.appendChild(obj);
+    statusEl.parentNode.replaceChild(wrap, statusEl);
+    statusEl = wrap;
+  }
+
+  var b64 = window.CV_B64 || '';
+  if(!b64){ statusText('<p>The CV could not load here. Email <a href="mailto:yousefhammad074@gmail.com">yousefhammad074@gmail.com</a> and I will send it.</p>'); return; }
+
+  var bytes;
+  try{
+    var bin = atob(b64), n = bin.length;
+    bytes = new Uint8Array(n);
+    for(var i = 0; i < n; i++) bytes[i] = bin.charCodeAt(i);
+  }catch(e){
+    statusText('<p>The CV could not load here. Email <a href="mailto:yousefhammad074@gmail.com">yousefhammad074@gmail.com</a> and I will send it.</p>');
+    return;
+  }
+
+  var blobUrl = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+  dl.href = blobUrl;
+  dl.hidden = false;
+
+  if(!window.pdfjsLib){ fallback(blobUrl); return; }
+
+  try{ pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; }catch(e){}
+
+  function containerWidth(){
+    var w = pagesEl.clientWidth;
+    if(!w) w = Math.min(document.documentElement.clientWidth - 24, 900);
+    return w;
+  }
+
+  function pixelRatio(cssW, cssH){
+    var r = Math.min(Math.max(dpr * 1.5, 2), 3.5);
+    var budget = 6000000;
+    if(cssW * cssH * r * r > budget) r = Math.sqrt(budget / (cssW * cssH));
+    return Math.max(r, 1);
+  }
+
+  function render(){
+    if(!pdf) return;
+    var target = containerWidth();
+    if(target < 80) return;
+    lastWidth = target;
+    for(var k = 0; k < tasks.length; k++){ try{ tasks[k].cancel(); }catch(e){} }
+    tasks = [];
+    var chain = Promise.resolve();
+    shells.forEach(function(shell){
+      chain = chain.then(function(){
+        return pdf.getPage(shell.num).then(function(page){
+          var base = page.getViewport({scale:1});
+          var cssH = target * base.height / base.width;
+          var scale = (target / base.width) * pixelRatio(target, cssH);
+          var vp = page.getViewport({scale:scale});
+          var canvas = shell.canvas;
+          canvas.width = Math.floor(vp.width);
+          canvas.height = Math.floor(vp.height);
+          canvas.style.width = '100%';
+          canvas.style.height = 'auto';
+          var task = page.render({canvasContext: canvas.getContext('2d', {alpha:false}), viewport: vp});
+          tasks.push(task);
+          return task.promise;
+        }).catch(function(err){
+          if(err && err.name === 'RenderingCancelledException') return;
+        });
+      });
+    });
+    return chain;
+  }
+
+  function build(numPages){
+    pagesEl.innerHTML = '';
+    shells = [];
+    for(var p = 1; p <= numPages; p++){
+      var shell = document.createElement('div');
+      shell.className = 'page';
+      shell.num = p;
+      var canvas = document.createElement('canvas');
+      canvas.setAttribute('role','img');
+      canvas.setAttribute('aria-label','Youssef Hammad CV, page ' + p + ' of ' + numPages);
+      shell.appendChild(canvas);
+      shell.canvas = canvas;
+      pagesEl.appendChild(shell);
+      shells.push(shell);
+    }
+  }
+
+  pdfjsLib.getDocument({data: bytes, isEvalSupported: false}).promise.then(function(doc){
+    pdf = doc;
+    build(doc.numPages);
+    return render();
+  }).then(function(){
+    if(statusEl && statusEl.parentNode) statusEl.parentNode.removeChild(statusEl);
+    statusEl = null;
+  }).catch(function(){
+    if(!pagesEl.childElementCount) fallback(blobUrl);
+    else if(statusEl && statusEl.parentNode){ statusEl.parentNode.removeChild(statusEl); statusEl = null; }
+  });
+
+  window.addEventListener('resize', function(){
+    if(!pdf) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      if(Math.abs(containerWidth() - lastWidth) > 8) render();
+    }, 180);
+  });
+  window.addEventListener('orientationchange', function(){
+    if(!pdf) return;
+    setTimeout(function(){ render(); }, 300);
+  });
 })();
-</script></body></html>
+</script>
+</body></html>
