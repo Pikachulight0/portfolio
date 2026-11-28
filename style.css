@@ -245,3 +245,7 @@ footer{border-radius:50px 50px 0 0;padding:90px 18px 50px}footer .big{font-size:
 /* wider cover banner on project pages */
 .gimg.covbig{aspect-ratio:1000/460}
 @media(max-width:900px){.gimg.covbig{aspect-ratio:4/3}}
+
+/* keep the hero CTA at the same height it had before, now in flow */
+#home>.hero-cta{margin-top:-140px}
+@media(max-width:900px){#home>.hero-cta{margin-top:-70px}}
