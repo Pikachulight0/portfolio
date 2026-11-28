@@ -1,41 +1,45 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Youssef Hammad &mdash; CV</title><meta name="description" content="CV of Youssef Hammad, UI/UX designer.">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Public Sans',Inter,system-ui,-apple-system,sans-serif;background:#f5f6ff;color:#111;min-height:100vh;display:flex;flex-direction:column}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;background:#fff;border-bottom:1px solid #ececf8;flex-wrap:wrap}
-.bar b{font-size:17px;font-weight:600}
-.bar .b{display:inline-block;background:#fff;border:4px solid #eef0ff;border-radius:99px;padding:12px 24px;font-weight:700;font-size:15px;color:#111;text-decoration:none;box-shadow:0 6px 20px rgba(80,80,200,.1)}
-.bar .b:hover{background:#ff4000;color:#fff;border-color:#ffd2c4}
-.bar .b+a{margin-left:10px}
-.note{font-size:14px;color:#666;padding:14px 22px 0}
-main{flex:1;padding:18px 22px 28px}
-iframe{width:100%;height:calc(100vh - 190px);min-height:520px;border:0;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(80,80,200,.12)}
-@media(max-width:760px){iframe{display:none}.mob{padding:40px 4px;text-align:center}.mob p{color:#4d4d4d;margin:0 0 22px}}
-@media(min-width:761px){.mob{display:none}}
+body{margin:0;min-height:100vh;font-family:'Public Sans',Inter,system-ui,-apple-system,sans-serif;background:#f5f6ff;color:#111;display:flex;align-items:center;justify-content:center;padding:28px}
+.card{background:#fff;border-radius:44px;padding:54px 46px;max-width:520px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(80,80,200,.14)}
+.ic{width:78px;height:78px;margin:0 auto 26px;border-radius:22px;background:#f5f6ff;display:flex;align-items:center;justify-content:center;font:700 15px 'Public Sans';color:#5b66f0;letter-spacing:.06em}
+h1{font:600 26px/1.25 'Public Sans';margin:0 0 10px}
+p{color:#4d4d4d;font-size:16px;line-height:1.5;margin:0 0 26px}
+.btn{display:inline-block;background:#fff;border:6px solid #eef0ff;border-radius:99px;padding:20px 38px;font:700 19px 'Public Sans';color:#111;text-decoration:none;box-shadow:0 8px 26px rgba(80,80,200,.12);transition:.3s}
+.btn:hover{background:#ff4000;color:#fff;border-color:#ffd2c4}
+.back{display:inline-block;margin-top:22px;font:500 15px 'Public Sans';color:#666;text-decoration:none}
+.back:hover{color:#ff4000}
+.note{margin:18px 0 0;font-size:13px;color:#888}
+@media(max-width:520px){.card{padding:38px 22px;border-radius:32px}.btn{padding:18px 26px;font-size:17px;width:100%}}
 </style></head><body>
-<div class="bar"><b>Youssef Hammad &mdash; CV</b><span><a class="b" id="dl" href="#">Download PDF</a><a class="b" href="index.html#about">Back to portfolio</a></span></div>
-<div class="note" id="note">If the CV does not appear below, use Download PDF.</div>
-<main><div class="mob"><p>The CV opens as a PDF.</p><a class="b" id="dl2" href="#" style="display:inline-block;background:#fff;border:4px solid #eef0ff;border-radius:99px;padding:14px 26px;font-weight:700;color:#111;text-decoration:none">Download the CV</a></div>
-<iframe id="fr" title="Youssef Hammad CV"></iframe></main>
+<div class="card">
+  <div class="ic">PDF</div>
+  <h1>Youssef Hammad &mdash; CV</h1>
+  <p id="msg">Your CV download starts in a moment.</p>
+  <a class="btn" id="dl" href="#" download="Youssef-Hammad-CV.pdf">Download CV (PDF)</a>
+  <div><a class="back" href="index.html">&larr; Back to the portfolio</a></div>
+  <p class="note" id="note">UI/UX Designer &middot; Monufia, Egypt</p>
+</div>
 <script src="cv-data.js"></script>
 <script>
 (function(){
   var b64 = window.CV_B64 || '';
-  var note = document.getElementById('note');
-  if(!b64){ note.textContent = 'The CV file could not load. Email yousefhammad074@gmail.com for a copy.'; return; }
+  var msg = document.getElementById('msg');
+  var a = document.getElementById('dl');
+  if(!b64){ msg.textContent = 'The CV could not load here. Email yousefhammad074@gmail.com and I will send it.'; a.style.display='none'; return; }
   try{
     var bin = atob(b64), n = bin.length, arr = new Uint8Array(n);
     for (var i = 0; i < n; i++) arr[i] = bin.charCodeAt(i);
     var url = URL.createObjectURL(new Blob([arr], {type:'application/pdf'}));
-    var fr = document.getElementById('fr'); if (fr) fr.src = url;
-    ['dl','dl2'].forEach(function(id){
-      var a = document.getElementById(id);
-      if(!a) return;
-      a.href = url; a.setAttribute('download','Youssef-Hammad-CV.pdf');
-    });
-    note.style.display = 'none';
-  }catch(e){ note.textContent = 'The CV file could not load. Email yousefhammad074@gmail.com for a copy.'; }
+    a.href = url;
+    setTimeout(function(){ try{ a.click(); }catch(e){} }, 500);
+  }catch(e){
+    msg.textContent = 'The CV could not load here. Email yousefhammad074@gmail.com and I will send it.';
+    a.style.display='none';
+  }
 })();
 </script></body></html>
