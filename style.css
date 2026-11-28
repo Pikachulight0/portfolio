@@ -1,5 +1,5 @@
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{font-family:'Public Sans',Inter,sans-serif;color:#000;background:#fff;overflow-x:hidden;opacity:0;animation:bi .5s .05s forwards}
 body.out{animation:none;opacity:0;transition:opacity .25s}
 @keyframes bi{to{opacity:1}}
@@ -172,12 +172,12 @@ footer .st{color:var(--o)}
 #top.show{opacity:1;transform:none;pointer-events:auto}
 #top:hover{transform:translateY(-4px)}
 @media(max-width:900px){
-section{padding:0 18px}
+section{padding:0 18px}#about,#services,#stack{overflow-x:clip}
 h2{font-size:32px}
 .stack,.edu,.proj{grid-template-columns:1fr}
 .svc{grid-template-columns:1fr;gap:20px;padding:50px 0}.svc .n{font-size:110px}.svc p{font-size:19px}
 .hero-fit{height:380px}
-#home{min-height:700px}#home h1,#home h1 em{font-size:32px}
+#home{min-height:560px}#home h1,#home h1 em{font-size:32px}
 .hmq{font-size:120px;top:220px}
 .tags{bottom:20px;font-size:16px}
 nav{top:14px;flex-direction:column;border-radius:26px;padding:6px;left:auto;right:14px;transform:none;display:none;align-items:stretch}
