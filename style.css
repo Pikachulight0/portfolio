@@ -177,7 +177,7 @@ h2{font-size:32px}
 .stack,.edu,.proj{grid-template-columns:1fr}
 .svc{grid-template-columns:1fr;gap:20px;padding:50px 0}.svc .n{font-size:110px}.svc p{font-size:19px}
 .hero-fit{height:380px}
-#home{min-height:560px}#home h1,#home h1 em{font-size:32px}
+#home{min-height:570px}#home h1,#home h1 em{font-size:32px}
 .hmq{font-size:120px;top:220px}
 .tags{bottom:20px;font-size:16px}
 nav{top:14px;flex-direction:column;border-radius:26px;padding:6px;left:auto;right:14px;transform:none;display:none;align-items:stretch}
