@@ -199,3 +199,45 @@ footer{border-radius:50px 50px 0 0;padding:90px 18px 50px}footer .big{font-size:
 }
 .all .reveal{opacity:1!important;transform:none!important}.all body{animation:none;opacity:1}
 .all .reveal{transition:none!important}.all .in1{animation:none!important;opacity:1;transform:none}
+
+
+/* ---------- CV content update (Nov 2026) ---------- */
+/* 1. About card settles flat once the reveal ends, so the page is no longer crooked */
+.about-card{transform:none}
+.about-card.reveal.vis{transform:none}
+.about-card.reveal.vis:hover{transform:translateY(-6px) scale(1.012)}
+/* 2. Hero: CTA in normal flow and the skills ribbon given its own space below it */
+#home{padding-bottom:170px}
+#home>.hero-cta{position:static;left:auto;right:auto;top:auto;margin-top:6px}
+.tags{bottom:40px}
+/* 3. Stack: centre a trailing odd card in the 3-column grid */
+.stack .flip:last-child:nth-child(3n+1){grid-column:2}
+/* 4. Milestones slider (no avatars) */
+.tm .r{margin-top:0;color:var(--o);font-weight:600;letter-spacing:.02em}
+.tm h3{margin-top:12px}
+/* 5. Designed project covers */
+.cov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:40px 44px;overflow:hidden;transition:transform .8s var(--ease)}
+.cov:before{content:attr(data-i);position:absolute;right:-4px;bottom:-64px;font:800 220px/1 Inter,sans-serif;letter-spacing:-10px;color:rgba(255,255,255,.6);pointer-events:none}
+.cov:after{content:'';position:absolute;left:-80px;top:-90px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.45)}
+.cov .cw,.cov .cs{position:relative;z-index:1}
+.cw{font:700 42px/1 'Public Sans';letter-spacing:-1.2px}
+.cs{font:500 16px 'Public Sans';color:rgba(0,0,0,.55)}
+.cov-a{background:linear-gradient(135deg,#e9ecff,#cfd7ff)}
+.cov-b{background:linear-gradient(135deg,#e6f7ef,#c9e9da)}
+.cov-c{background:linear-gradient(135deg,#fff3e6,#ffdfc2)}
+.cov-d{background:linear-gradient(135deg,#e8f4ff,#cde4ff)}
+.pc:hover .cov{transform:scale(1.05)}
+.gimg.covbig{position:relative;aspect-ratio:549/372;overflow:hidden;border-radius:36px}
+.gimg.covbig .cw{font-size:clamp(32px,5.6vw,68px);letter-spacing:-2px}
+.gimg.covbig .cs{font-size:clamp(14px,1.6vw,19px)}
+.gimg.covbig:hover .cov{transform:scale(1.02)}
+@media(max-width:900px){
+  #home{padding-bottom:130px}
+  .tags{bottom:28px}
+  .stack .flip:last-child:nth-child(3n+1){grid-column:auto}
+  .cw{font-size:30px;letter-spacing:-.5px}
+  .cs{font-size:13px}
+  .cov{padding:26px 26px;gap:8px}
+  .cov:before{font-size:150px;bottom:-44px}
+  .gimg.covbig{border-radius:26px}
+}
