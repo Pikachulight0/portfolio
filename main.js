@@ -24,7 +24,7 @@ var top_=$('#top');if(top_)top_.onclick=function(){scrollTo({top:0,behavior:'smo
 var bg=$('#burger');if(bg){bg.onclick=function(){bg.classList.toggle('x');nav.classList.toggle('open')};links.forEach(function(a){a.addEventListener('click',function(){bg.classList.remove('x');nav.classList.remove('open')})})}
 /* hero fit + mouse parallax */
 var wrap=$('.hero-wrap');
-function fit(){if(!wrap)return;var s=Math.min(1,(innerWidth-20)/1000);wrap.style.transform='scale('+s+')';wrap.parentNode.style.height=(560*s)+'px'}
+function fit(){if(!wrap)return;var s=innerWidth>900?Math.min(1,(innerWidth-20)/1000):innerWidth/640;wrap.style.transform='scale('+s+')';wrap.parentNode.style.height=(560*s)+'px'}
 fit();
 var home=$('#home');
 if(home&&!reduce){home.addEventListener('mousemove',function(e){var cx=(e.clientX/innerWidth-.5),cy=(e.clientY/innerHeight-.5);$$('.px',home).forEach(function(p){var k=+p.dataset.k||15;p.style.transform='translate('+(cx*k*2)+'px,'+(cy*k*2)+'px)'})});
