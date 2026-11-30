@@ -1,3 +1,5 @@
+/* Contentsquare (Hotjar) heatmap tag */
+var cs=document.createElement('script');cs.defer=true;cs.src='https://t.contentsquare.net/uxa/47d3e5bcee367.js';document.head.appendChild(cs);
 (function(){
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 var nav=$('#nav'),isIdx=!!$('#home'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
