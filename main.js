@@ -13,15 +13,19 @@ $$('.proj,.edu,.stack').forEach(function(g){$$('.reveal',g).forEach(function(c,i
 var links=$$('nav a'),pill=$('nav .pill');
 function movePill(a){if(!a||!pill)return;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';pill.style.opacity=1}
 var ids=['home','about','stack','services','projects','contact'];
-function setOn(c){links.forEach(function(a,i){a.classList.toggle('on',i===c)});if(c>=0)movePill(links[c]);else if(pill)pill.style.opacity=0}
+var cur=-1;
+function setOn(c){cur=c;links.forEach(function(a,i){a.classList.toggle('on',i===c)});if(c>=0)movePill(links[c]);else if(pill)pill.style.opacity=0}
+function rePill(){if(cur>=0&&links[cur])movePill(links[cur])}
 function spy(){if(!isIdx)return;var y=scrollY+220,c=0;ids.forEach(function(id,i){var s=document.getElementById(id);if(s&&s.offsetTop<=y)c=i});if(innerHeight+scrollY>=document.body.scrollHeight-6)c=5;setOn(c)}
 if(!isIdx){setOn(-1);if($('.pj')||/projects\.html/.test(location.pathname)){setOn(4)}}
 var lastY=0;
 addEventListener('scroll',function(){var y=scrollY;if(nav&&innerWidth>900){nav.classList.toggle('hide',y>lastY&&y>300)}lastY=y;spy();
  var t=$('#top');if(t)t.classList.toggle('show',y>800);
  var p=$('#prog');if(p)p.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
-addEventListener('resize',function(){spy();fit()});
+addEventListener('resize',function(){spy();fit();rePill()});
 setTimeout(spy,60);
+/* re-measure the nav pill once the webfonts swap in, so the label never sits outside it */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){rePill();spy()});
 var top_=$('#top');if(top_)top_.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 var bg=$('#burger');if(bg){bg.onclick=function(){bg.classList.toggle('x');nav.classList.toggle('open')};links.forEach(function(a){a.addEventListener('click',function(){bg.classList.remove('x');nav.classList.remove('open')})})}
 /* hero fit + mouse parallax */
