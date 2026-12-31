@@ -1,0 +1,52 @@
+/* ---------- Arabic edition (ar/) ---------- */
+/* Arabic type: same layout and colours as the English site, Arabic-first fonts */
+body{font-family:'IBM Plex Sans Arabic','Public Sans',Inter,sans-serif;line-height:1.65}
+nav a,.lang,.hint,.pc small,.copy,.fg,.copy,
+#home h1,#home .sub,h2,.btn,.tm h3,.tm .r,.tm q,.stack h3,.stack p,.svc h3,.svc p,.edu h3,.edu .in,.more h3,.more p,.pc h3,.fg h4,.about-card .in,.cw,.cs{
+  font-family:'IBM Plex Sans Arabic','Public Sans',Inter,sans-serif
+}
+/* hero */
+#home h1{font-weight:600;font-size:46px;line-height:1.4}
+#home h1 em{font-style:normal;font-weight:700;font-size:46px}
+#home .sub{font-size:19px;line-height:1.7}
+/* the outline watermark is Arabic: no negative letter-spacing (it breaks the joins) */
+.hmq{font:800 150px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0;top:250px}
+footer .big{font:800 110px/1.2 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+/* about */
+.about-card .in{font-size:21px;line-height:1.8}
+/* milestones */
+.tm q{font-style:normal;font-size:21px;line-height:1.8;margin-top:32px}
+.tm h3{font-size:27px}
+/* stack */
+.stack p{font-size:16px;line-height:1.75}
+.stack h3{font-size:24px}
+/* services: the big number column sits on the right in RTL */
+.svc{grid-template-columns:360px 1fr}
+.svc .n{left:auto;right:8px}
+.svc:hover .n{transform:translateX(-14px)}
+.svc h3{font-size:27px;line-height:1.4}
+.svc p{font-size:22px;line-height:1.7}
+.svc:hover h3{transform:translateX(-12px)}
+/* education */
+.edu .in{font-size:16px;line-height:1.85}
+.edu .t{max-width:100%}
+.edu li{font-size:16px;line-height:1.7}
+.edu h3{font-size:26px}
+/* projects */
+.pc h3{font-size:25px;line-height:1.5}
+.pc small{font-size:14px}
+.cw{font-size:34px;letter-spacing:0}
+.cs{font-size:15px}
+/* footer */
+footer .fg{font-size:21px;line-height:1.6}
+.fg h4{font-size:22px}
+@media(max-width:900px){
+  #home h1,#home h1 em{font-size:29px}
+  .hmq{font-size:84px;top:215px}
+  footer .big{font-size:48px}
+  .svc .n{font-size:100px;right:0}
+  .about-card .in{font-size:17px;line-height:1.85}
+  .svc p{font-size:17px}
+  .pc h3{font-size:20px}
+  .cw{font-size:26px}
+}
